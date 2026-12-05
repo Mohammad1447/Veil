@@ -1,0 +1,2294 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>VEIL — پیام‌رسان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-secondary: #f4f4f5;
+  --input-bg: #f1f3f5;
+  --line: #e4e4e7;
+  --text: #0f172a;
+  --muted: #707579;
+  --accent: #3390ec;
+  --accent-hover: #287dd1;
+  --accent-soft: #e3f1fc;
+  --bubble-mine: #eeffde;
+  --bubble-mine-meta: #5ea355;
+  --bubble-other: #ffffff;
+  --chat-bg: #e4ebe2;
+  --chat-dot: rgba(112, 117, 121, 0.14);
+  --danger: #e53935;
+  --danger-soft: #ffebee;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --nav-bg: rgba(255, 255, 255, 0.92);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #17212b;
+  --bg-secondary: #0e1621;
+  --input-bg: #242f3d;
+  --line: #232e3c;
+  --text: #f5f5f5;
+  --muted: #7f91a4;
+  --accent: #5288c1;
+  --accent-hover: #4678ad;
+  --accent-soft: rgba(82, 136, 193, 0.18);
+  --bubble-mine: #2b5278;
+  --bubble-mine-meta: #7ea8d1;
+  --bubble-other: #182533;
+  --chat-bg: #0e1621;
+  --chat-dot: rgba(255, 255, 255, 0.04);
+  --danger: #ef5350;
+  --danger-soft: rgba(239, 83, 80, 0.15);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --nav-bg: rgba(23, 33, 43, 0.92);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  margin: 0;
+  background: var(--bg-secondary);
+  color: var(--text);
+  font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+
+.hidden { display: none !important; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+
+/* ================= AUTH VIEW ================= */
+.auth-wrap {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: linear-gradient(180deg, #eef6fd 0%, var(--bg-secondary) 100%);
+}
+[data-theme="dark"] .auth-wrap {
+  background: var(--bg-secondary);
+}
+
+.auth-card {
+  width: min(410px, 100%);
+  background: var(--bg);
+  border-radius: 24px;
+  padding: 32px 24px 26px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.auth-logo {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 18px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #37aee2 0%, #3390ec 100%);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px rgba(51, 144, 236, 0.28);
+}
+
+.auth-title {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.auth-sub {
+  margin: 0 0 24px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.input-box {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.auth-field {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px 0 44px;
+  border-radius: 14px;
+  border: 1.5px solid transparent;
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: 14.5px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.auth-field.ltr {
+  direction: ltr;
+  text-align: right;
+}
+
+.auth-field::placeholder {
+  color: var(--muted);
+}
+
+.auth-field:focus {
+  background: var(--bg);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(51, 144, 236, 0.12);
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  display: flex;
+  pointer-events: none;
+}
+
+.username-status {
+  text-align: left;
+  font-size: 12px;
+  margin: -6px 4px 10px;
+  min-height: 18px;
+}
+.username-status.ok { color: #2e9e5b; font-weight: 600; }
+.username-status.err { color: var(--danger); }
+
+.btn-primary {
+  width: 100%;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 15px;
+  margin-top: 8px;
+  transition: background 0.15s, transform 0.1s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-primary:active { transform: scale(0.99); }
+.btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+
+.auth-links {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.link-btn {
+  color: var(--accent);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 4px 8px;
+}
+.link-btn:hover { text-decoration: underline; }
+
+.auth-error {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: right;
+}
+
+/* ================= APP LAYOUT ================= */
+.app {
+  height: 100dvh;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 370px 1fr;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar {
+  background: var(--bg);
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  position: relative;
+}
+
+.top-header {
+  padding: 12px 16px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: grid;
+  place-items: center;
+}
+
+.brand-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  transition: background 0.15s, color 0.15s;
+}
+.icon-btn:hover {
+  background: var(--input-bg);
+  color: var(--text);
+}
+
+.search-wrap {
+  padding: 4px 16px 10px;
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--input-bg);
+  border: 1.5px solid transparent;
+  padding: 0 40px 0 16px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s;
+}
+.search-input:focus {
+  background: var(--bg);
+  border-color: var(--accent);
+}
+
+.search-icon {
+  position: absolute;
+  right: 29px;
+  top: 50%;
+  transform: translateY(-56%);
+  color: var(--muted);
+  pointer-events: none;
+  display: flex;
+}
+
+/* Desktop Sidebar Tabs */
+.desktop-tabs {
+  display: flex;
+  padding: 0 16px 8px;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.desktop-tabs button {
+  flex: 1;
+  padding: 7px 6px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: 0.15s;
+}
+.desktop-tabs button.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.chat-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 8px 92px;
+}
+
+.chat-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.12s;
+  position: relative;
+}
+.chat-item:hover { background: var(--bg-secondary); }
+.chat-item.active { background: var(--accent-soft); }
+
+.avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 18px;
+  color: #ffffff;
+  flex: none;
+  user-select: none;
+}
+.av-saved { background: linear-gradient(135deg, #37aee2, #3390ec); }
+.av-0 { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+.av-1 { background: linear-gradient(135deg, #f97316, #ea580c); }
+.av-2 { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+.av-3 { background: linear-gradient(135deg, #06b6d4, #0891b2); }
+.av-4 { background: linear-gradient(135deg, #eab308, #ca8a04); }
+
+.chat-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chat-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.chat-name-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.chat-name {
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat-time {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  flex: none;
+}
+.chat-time.unread { color: var(--accent); font-weight: 600; }
+
+.chat-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.chat-preview {
+  font-size: 13.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chat-preview b {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.chat-status-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.tick-icon {
+  color: #4fae4e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.unread-badge {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+}
+.unread-badge.muted-badge {
+  background: #a0aab2;
+}
+
+/* FAB Button */
+.fab-btn {
+  position: absolute;
+  left: 18px;
+  bottom: 84px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 18px rgba(51, 144, 236, 0.38);
+  z-index: 6;
+  transition: transform 0.15s, background 0.15s;
+}
+.fab-btn:hover { background: var(--accent-hover); transform: scale(1.04); }
+.fab-btn:active { transform: scale(0.96); }
+
+/* Bottom Floating Pill Navigation */
+.floating-nav {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  right: 14px;
+  height: 60px;
+  border-radius: 28px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 4px 6px;
+  z-index: 7;
+}
+
+.nav-item {
+  flex: 1;
+  height: 50px;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+.nav-item.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ================= MAIN CHAT / PROFILE AREA ================= */
+.main {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background-color: var(--chat-bg);
+  background-image: radial-gradient(var(--chat-dot) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+  position: relative;
+}
+
+.welcome-screen {
+  margin: auto;
+  text-align: center;
+  background: var(--bg);
+  padding: 24px 30px;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  max-width: 340px;
+}
+
+.chat-header {
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 4;
+}
+
+.back-btn {
+  display: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  place-items: center;
+  color: var(--text);
+}
+.back-btn:hover { background: var(--input-bg); }
+
+.chat-header-info {
+  flex: 1;
+  min-width: 0;
+}
+.chat-header-info b {
+  display: block;
+  font-size: 15.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chat-header-info small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.readonly-banner {
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.messages-box {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.msg-bubble {
+  max-width: min(76%, 540px);
+  padding: 9px 13px 7px;
+  border-radius: 16px;
+  background: var(--bubble-other);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  align-self: flex-start;
+  border-bottom-right-radius: 4px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14.5px;
+  line-height: 1.55;
+  cursor: pointer;
+}
+
+.msg-bubble.mine {
+  align-self: flex-end;
+  background: var(--bubble-mine);
+  border-color: transparent;
+  border-bottom-right-radius: 16px;
+  border-bottom-left-radius: 4px;
+}
+
+.msg-sender {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+
+.msg-reply-quote {
+  border-right: 3px solid var(--accent);
+  background: rgba(51, 144, 236, 0.08);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  margin-bottom: 5px;
+  color: var(--muted);
+}
+
+.msg-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.msg-bubble.mine .msg-footer {
+  color: var(--bubble-mine-meta);
+}
+
+.reply-bar {
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+}
+
+.composer-bar {
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.composer-input {
+  flex: 1;
+  min-height: 42px;
+  max-height: 120px;
+  padding: 10px 16px;
+  border-radius: 21px;
+  background: var(--input-bg);
+  border: 1.5px solid transparent;
+  resize: none;
+  outline: none;
+  font-size: 14.5px;
+}
+.composer-input:focus {
+  background: var(--bg);
+  border-color: var(--accent);
+}
+
+.send-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: background 0.15s;
+}
+.send-btn:hover { background: var(--accent-hover); }
+
+/* Profile & Settings View */
+.profile-panel {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--bg);
+  padding: 24px 20px 90px;
+}
+.profile-card {
+  max-width: 520px;
+  margin: 0 auto;
+}
+.profile-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 14px 0 6px;
+}
+.std-field {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: var(--input-bg);
+  border: 1.5px solid transparent;
+  outline: none;
+}
+.std-field:focus {
+  background: var(--bg);
+  border-color: var(--accent);
+}
+
+/* Modals & Toasts */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 30;
+}
+.modal-card {
+  width: min(440px, 100%);
+  max-height: 85dvh;
+  overflow-y: auto;
+  background: var(--bg);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.modal-card h3 {
+  margin: 0 0 12px;
+  font-size: 17px;
+}
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+.btn-soft {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--input-bg);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.btn-danger-soft {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.btn-sm {
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.toast {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e293b;
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  z-index: 50;
+  box-shadow: var(--shadow);
+  max-width: 90%;
+  text-align: center;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  padding: 40px 16px;
+  font-size: 14px;
+}
+
+/* Responsive Mobile Rules */
+@media (max-width: 780px) {
+  .app { display: block; }
+  .sidebar { height: 100dvh; border-left: 0; }
+  .desktop-tabs { display: none; }
+  .main { display: none; height: 100dvh; }
+  .app.chat-open .sidebar { display: none; }
+  .app.chat-open .main { display: flex; }
+  .app.chat-open .floating-nav,
+  .app.chat-open .fab-btn { display: none; }
+  .app.profile-open .sidebar { display: none; }
+  .app.profile-open .main { display: flex; }
+  .app.profile-open .fab-btn { display: none; }
+  .back-btn { display: grid; }
+}
+@media (min-width: 781px) {
+  .floating-nav { display: none; }
+  .fab-btn { bottom: 22px; }
+  .chat-list { padding-bottom: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== AUTH VIEW ==================== -->
+<div id="authView" class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+        <path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z" fill="#ffffff"/>
+      </svg>
+    </div>
+
+    <h1 id="authTitle" class="auth-title">ورود به VEIL</h1>
+    <p id="authSubtitle" class="auth-sub">پیام‌رسان سریع، سبک و امن</p>
+
+    <form id="authForm" novalidate>
+      <div id="nameWrap" class="input-box hidden">
+        <input id="displayName" class="auth-field" type="text" maxlength="40" placeholder="نام نمایشی">
+        <span class="input-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </span>
+      </div>
+
+      <div id="usernameWrap" class="hidden">
+        <div class="input-box">
+          <input id="username" class="auth-field ltr" type="text" maxlength="24" placeholder="نام کاربری (مثلاً ali_2026)" autocomplete="off">
+          <span class="input-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10h5v-2h-5c-4.34 0-8-3.66-8-8s3.66-8 8-8 8 3.66 8 8v1.43c0 .79-.71 1.57-1.5 1.57s-1.5-.78-1.5-1.57V12c0-2.76-2.24-5-5-5s-5 2.24-5 5 2.24 5 5 5c1.38 0 2.64-.56 3.54-1.47.65.89 1.77 1.47 2.96 1.47 1.97 0 3.5-1.6 3.5-3.57V12c0-5.52-4.48-10-10-10zm0 13c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"/></svg>
+          </span>
+        </div>
+        <div id="usernameStatus" class="username-status"></div>
+      </div>
+
+      <div id="emailWrap" class="input-box">
+        <input id="email" class="auth-field ltr" type="email" autocomplete="email" placeholder="ایمیل">
+        <span class="input-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </span>
+      </div>
+
+      <div id="passWrap" class="input-box">
+        <input id="password" class="auth-field ltr" type="password" autocomplete="current-password" placeholder="رمز عبور">
+        <span class="input-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+        </span>
+      </div>
+
+      <button id="authSubmit" class="btn-primary" type="submit">ورود</button>
+    </form>
+
+    <div class="auth-links">
+      <button id="switchModeBtn" class="link-btn" type="button">ساخت حساب جدید</button>
+      <button id="forgotBtn" class="link-btn" type="button">فراموشی رمز عبور</button>
+    </div>
+
+    <div id="authError" class="auth-error hidden"></div>
+  </div>
+</div>
+
+<!-- ==================== APP VIEW ==================== -->
+<div id="appView" class="app hidden">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <header class="top-header">
+      <div class="brand-row">
+        <div class="brand-badge">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z" fill="#ffffff"/>
+          </svg>
+        </div>
+        <span class="brand-title">VEIL</span>
+      </div>
+
+      <div class="header-actions">
+        <button id="openSavedBtn" class="icon-btn" title="پیام‌های ذخیره شده" aria-label="پیام‌های ذخیره شده">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        </button>
+        <button id="themeToggleBtn" class="icon-btn" title="تغییر تم" aria-label="تغییر تم">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button id="moreMenuBtn" class="icon-btn" title="منوی بیشتر" aria-label="منوی بیشتر">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="search-wrap">
+      <span class="search-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </span>
+      <input id="sideSearch" class="search-input" type="search" placeholder="جستجوی گفتگوها">
+    </div>
+
+    <div class="desktop-tabs">
+      <button class="active" data-tab="chats">گفتگوها</button>
+      <button data-tab="contacts">مخاطبین</button>
+      <button data-tab="discover">کاوش</button>
+      <button data-tab="profile">پروفایل</button>
+    </div>
+
+    <div id="sideList" class="chat-list"></div>
+
+    <button id="fabBtn" class="fab-btn" title="ایجاد گفتگوی جدید" aria-label="ایجاد گفتگوی جدید">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <main class="main">
+    <div id="welcomeView" class="welcome-screen">
+      <div class="auth-logo" style="width:60px;height:60px;margin-bottom:14px">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+          <path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z" fill="#ffffff"/>
+        </svg>
+      </div>
+      <h3 style="margin:0 0 6px">به VEIL خوش آمدید</h3>
+      <p class="muted small" style="margin:0">یک گفتگو را انتخاب کنید یا با دکمه + گفتگوی جدیدی بسازید.</p>
+    </div>
+
+    <!-- CHAT VIEW -->
+    <section id="chatView" class="hidden" style="display:flex;flex-direction:column;height:100%;min-height:0">
+      <header class="chat-header">
+        <button id="backBtn" class="back-btn" aria-label="بازگشت">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <div id="chatAvatar" class="avatar av-0" style="width:42px;height:42px;font-size:16px">V</div>
+        <div class="chat-header-info">
+          <b id="chatTitle">گفتگو</b>
+          <small id="chatSubtitle"></small>
+        </div>
+        <button id="chatMenuBtn" class="icon-btn" aria-label="تنظیمات گفتگو">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+        </button>
+      </header>
+
+      <div id="readOnlyBanner" class="readonly-banner hidden">فقط مدیران این کانال می‌توانند پیام ارسال کنند.</div>
+
+      <div id="messagesBox" class="messages-box"></div>
+
+      <div id="replyBar" class="reply-bar hidden">
+        <span id="replyText" class="muted"></span>
+        <button id="cancelReplyBtn" class="icon-btn" style="width:28px;height:28px">✕</button>
+      </div>
+
+      <form id="composerForm" class="composer-bar">
+        <textarea id="messageInput" class="composer-input" rows="1" maxlength="5000" placeholder="پیام خود را بنویسید..."></textarea>
+        <button class="send-btn" type="submit" aria-label="ارسال">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="transform:rotate(180deg)"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- PROFILE VIEW -->
+    <section id="profileView" class="profile-panel hidden"></section>
+  </main>
+
+  <!-- BOTTOM FLOATING PILL NAVIGATION (MOBILE) -->
+  <nav class="floating-nav" aria-label="ناوبری پایین">
+    <button class="nav-item active" data-tab="chats">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+      <span>گفتگوها</span>
+    </button>
+    <button class="nav-item" data-tab="contacts">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>مخاطبین</span>
+    </button>
+    <button class="nav-item" data-tab="discover">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>کاوش</span>
+    </button>
+    <button class="nav-item" data-tab="profile">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>پروفایل</span>
+    </button>
+  </nav>
+</div>
+
+<!-- MODAL & TOAST -->
+<div id="modalBg" class="modal-backdrop hidden">
+  <div class="modal-card" id="modalContent"></div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {
+  getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
+  signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail,
+  signOut, updateProfile, reload
+} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {
+  getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc,
+  collection, query, where, orderBy, limit, onSnapshot,
+  serverTimestamp, runTransaction, writeBatch
+} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+const firebaseConfig = {
+  apiKey: 'AIzaSyCPQJW7TIZey45CHY5pA9fEnHMwrXI8yeY',
+  authDomain: 'mini-chat-pro-7d4df.firebaseapp.com',
+  projectId: 'mini-chat-pro-7d4df',
+  storageBucket: 'mini-chat-pro-7d4df.firebasestorage.app',
+  messagingSenderId: '1033357670354',
+  appId: '1:1033357670354:web:8f0537bc47ffc53546ba0b',
+  measurementId: 'G-6SD1TDL71W'
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let authMode = 'login'; // 'login' | 'register' | 'repair'
+let registering = false;
+let me = null;
+let profile = null;
+let currentTab = 'chats';
+let activeChatId = null;
+let activeChatData = null;
+let replyingTo = null;
+
+let unsubs = [];
+let msgsUnsub = null;
+let listsStarted = false;
+let chatCache = [];
+let contactCache = [];
+let requestCache = [];
+let mutedIds = new Set(JSON.parse(localStorage.getItem('veil_muted') || '[]'));
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[c]));
+
+function toast(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.add('hidden'), 3200);
+}
+
+function friendlyError(e) {
+  console.error(e);
+  const map = {
+    'auth/email-already-in-use': 'این ایمیل قبلاً ثبت شده است.',
+    'auth/invalid-email': 'فرمت ایمیل معتبر نیست.',
+    'auth/weak-password': 'رمز عبور باید حداقل ۶ کاراکتر باشد.',
+    'auth/invalid-credential': 'ایمیل یا رمز عبور اشتباه است.',
+    'auth/user-not-found': 'حسابی با این ایمیل پیدا نشد.',
+    'auth/wrong-password': 'رمز عبور اشتباه است.',
+    'auth/too-many-requests': 'تلاش بیش از حد مجاز؛ چند دقیقه دیگر امتحان کنید.',
+    'auth/network-request-failed': 'خطای اتصال به شبکه؛ اینترنت یا فیلترشکن خود را بررسی کنید.',
+    'permission-denied': 'عدم دسترسی مجاز بر اساس قوانین Firestore.',
+    'failed-precondition': 'پیش‌نیازهای پایگاه‌داده آماده نیست.'
+  };
+  return map[e?.code] || e?.message || 'خطایی رخ داد.';
+}
+
+/* ==================== THEME ==================== */
+function toggleTheme() {
+  const root = document.documentElement;
+  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  document.querySelector('meta[name="theme-color"]').content = next === 'dark' ? '#17212b' : '#ffffff';
+}
+$('themeToggleBtn').onclick = toggleTheme;
+
+/* ==================== AUTH LOGIC ==================== */
+function setAuthError(msg) {
+  const box = $('authError');
+  if (!msg) {
+    box.classList.add('hidden');
+    box.textContent = '';
+  } else {
+    box.textContent = msg;
+    box.classList.remove('hidden');
+  }
+}
+
+function showAuth(mode = 'login') {
+  authMode = mode;
+  $('authView').classList.remove('hidden');
+  $('appView').classList.add('hidden');
+  setAuthError('');
+  $('usernameStatus').textContent = '';
+
+  const isReg = mode === 'register';
+  const isRepair = mode === 'repair';
+
+  $('authTitle').textContent = isRepair ? 'تکمیل پروفایل VEIL' : (isReg ? 'ثبت‌نام در VEIL' : 'ورود به VEIL');
+  $('authSubtitle').textContent = isRepair
+    ? 'نام نمایشی و نام کاربری یکتای خود را وارد کنید.'
+    : 'پیام‌رسان سریع، سبک و امن';
+
+  $('nameWrap').classList.toggle('hidden', !(isReg || isRepair));
+  $('usernameWrap').classList.toggle('hidden', !(isReg || isRepair));
+  $('emailWrap').classList.toggle('hidden', isRepair);
+  $('passWrap').classList.toggle('hidden', isRepair);
+  $('switchModeBtn').classList.toggle('hidden', isRepair);
+  $('forgotBtn').classList.toggle('hidden', isReg || isRepair);
+
+  $('authSubmit').textContent = isRepair ? 'ذخیره و ورود' : (isReg ? 'ساخت حساب' : 'ورود');
+  $('switchModeBtn').textContent = isReg ? 'قبلاً ثبت‌نام کرده‌اید؟ ورود' : 'ساخت حساب جدید';
+}
+
+$('switchModeBtn').onclick = () => {
+  showAuth(authMode === 'register' ? 'login' : 'register');
+};
+
+// Real-time username validation
+let usernameCheckTimer = null;
+$('username').addEventListener('input', () => {
+  const val = $('username').value.trim().toLowerCase();
+  const st = $('usernameStatus');
+  clearTimeout(usernameCheckTimer);
+
+  if (!val) {
+    st.textContent = '';
+    st.className = 'username-status';
+    return;
+  }
+  if (!/^[a-z0-9_]{3,24}$/.test(val)) {
+    st.textContent = '۳ تا ۲۴ کاراکتر (فقط حروف کوچک انگلیسی، عدد و _)';
+    st.className = 'username-status err';
+    return;
+  }
+
+  st.textContent = 'در حال بررسی...';
+  st.className = 'username-status muted';
+  usernameCheckTimer = setTimeout(async () => {
+    try {
+      const snap = await getDoc(doc(db, 'usernames', val));
+      if (snap.exists()) {
+        st.textContent = 'این نام کاربری قبلاً گرفته شده است ✕';
+        st.className = 'username-status err';
+      } else {
+        st.textContent = 'نام کاربری آزاد است ✓';
+        st.className = 'username-status ok';
+      }
+    } catch {
+      // If unauthenticated read is restricted by rules, validate cleanly on submit
+      st.textContent = 'فرمت نام کاربری معتبر است ✓';
+      st.className = 'username-status ok';
+    }
+  }, 350);
+});
+
+$('authForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  setAuthError('');
+  const btn = $('authSubmit');
+  const prevText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'لطفاً صبر کنید...';
+
+  try {
+    if (authMode === 'register') await handleRegister();
+    else if (authMode === 'repair') await handleRepairProfile();
+    else await handleLogin();
+  } finally {
+    btn.disabled = false;
+    btn.textContent = prevText;
+  }
+});
+
+async function handleLogin() {
+  const email = $('email').value.trim();
+  const pass = $('password').value;
+  if (!email || !pass) {
+    setAuthError('لطفاً ایمیل و رمز عبور را وارد کنید.');
+    return;
+  }
+  try {
+    const cred = await signInWithEmailAndPassword(auth, email, pass);
+    await reload(cred.user);
+    if (!cred.user.emailVerified) {
+      await sendEmailVerification(cred.user);
+      await signOut(auth);
+      setAuthError('ایمیل شما هنوز تأیید نشده است. لینک تأیید دوباره به ایمیل شما ارسال شد؛ پس از تأیید وارد شوید.');
+    }
+  } catch (e) {
+    setAuthError(friendlyError(e));
+  }
+}
+
+async function handleRegister() {
+  const name = $('displayName').value.trim();
+  const username = $('username').value.trim().toLowerCase();
+  const email = $('email').value.trim().toLowerCase();
+  const pass = $('password').value;
+
+  if (!name) {
+    setAuthError('لطفاً نام نمایشی خود را وارد کنید.');
+    return;
+  }
+  if (!/^[a-z0-9_]{3,24}$/.test(username)) {
+    setAuthError('نام کاربری باید بین ۳ تا ۲۴ کاراکتر شامل حروف کوچک انگلیسی، عدد یا _ باشد.');
+    return;
+  }
+  if (!email || pass.length < 6) {
+    setAuthError('ایمیل معتبر و رمز عبور حداقل ۶ کاراکتری وارد کنید.');
+    return;
+  }
+
+  registering = true;
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email, pass);
+    const u = cred.user;
+
+    await runTransaction(db, async tx => {
+      const unameRef = doc(db, 'usernames', username);
+      const userRef = doc(db, 'users', u.uid);
+      const unameSnap = await tx.get(unameRef);
+      if (unameSnap.exists()) {
+        throw new Error('این نام کاربری قبلاً انتخاب شده است.');
+      }
+      tx.set(unameRef, { uid: u.uid, createdAt: serverTimestamp() });
+      tx.set(userRef, {
+        uid: u.uid,
+        email,
+        displayName: name,
+        username,
+        bio: '',
+        createdAt: serverTimestamp(),
+        lastSeen: serverTimestamp(),
+        online: true,
+        settings: { privacy: 'contacts', notifications: true }
+      });
+    });
+
+    await updateProfile(u, { displayName: name });
+    await sendEmailVerification(u);
+    registering = false;
+    await signOut(auth);
+    showAuth('login');
+    toast('حساب ساخته شد! لینک تأیید به ایمیل شما ارسال شد.');
+  } catch (e) {
+    registering = false;
+    if (auth.currentUser) await signOut(auth);
+    setAuthError(friendlyError(e));
+  }
+}
+
+async function handleRepairProfile() {
+  const u = auth.currentUser;
+  if (!u) return showAuth('login');
+  const name = $('displayName').value.trim();
+  const username = $('username').value.trim().toLowerCase();
+
+  if (!name || !/^[a-z0-9_]{3,24}$/.test(username)) {
+    setAuthError('نام نمایشی و نام کاربری معتبر (۳ تا ۲۴ کاراکتر انگلیسی/عدد/_) وارد کنید.');
+    return;
+  }
+
+  try {
+    await runTransaction(db, async tx => {
+      const userRef = doc(db, 'users', u.uid);
+      const unameRef = doc(db, 'usernames', username);
+      const [userSnap, unameSnap] = await Promise.all([tx.get(userRef), tx.get(unameRef)]);
+      if (userSnap.exists()) return;
+      if (unameSnap.exists() && unameSnap.data().uid !== u.uid) {
+        throw new Error('این نام کاربری قبلاً انتخاب شده است.');
+      }
+      tx.set(unameRef, { uid: u.uid, createdAt: serverTimestamp() }, { merge: true });
+      tx.set(userRef, {
+        uid: u.uid,
+        email: u.email || '',
+        displayName: name,
+        username,
+        bio: '',
+        createdAt: serverTimestamp(),
+        lastSeen: serverTimestamp(),
+        online: true,
+        settings: { privacy: 'contacts', notifications: true }
+      });
+    });
+
+    await updateProfile(u, { displayName: name });
+    const snap = await getDoc(doc(db, 'users', u.uid));
+    profile = snap.data();
+    me = u;
+    enterApp();
+    toast('پروفایل شما تکمیل شد.');
+  } catch (e) {
+    setAuthError(friendlyError(e));
+  }
+}
+
+$('forgotBtn').onclick = async () => {
+  const email = $('email').value.trim();
+  if (!email) {
+    setAuthError('ابتدا ایمیل خود را در کادر بالا وارد کنید.');
+    return;
+  }
+  try {
+    await sendPasswordResetEmail(auth, email);
+    toast('لینک بازیابی رمز عبور به ایمیل ارسال شد.');
+  } catch (e) {
+    setAuthError(friendlyError(e));
+  }
+};
+
+/* ==================== AUTH STATE & SAVED MESSAGES ==================== */
+onAuthStateChanged(auth, async u => {
+  if (!u) {
+    cleanupListeners();
+    me = null;
+    profile = null;
+    showAuth('login');
+    return;
+  }
+
+  try {
+    await reload(u);
+    if (!u.emailVerified) {
+      if (registering) return;
+      await signOut(auth);
+      showAuth('login');
+      setAuthError('ابتدا ایمیل خود را از طریق لینک ارسال‌شده تأیید کنید.');
+      return;
+    }
+
+    me = u;
+    const userSnap = await getDoc(doc(db, 'users', u.uid));
+    if (!userSnap.exists()) {
+      showAuth('repair');
+      return;
+    }
+
+    profile = userSnap.data();
+    enterApp();
+  } catch (e) {
+    showAuth('login');
+    setAuthError(friendlyError(e));
+  }
+});
+
+async function ensureSavedMessagesChannel() {
+  const savedId = `saved_${me.uid}`;
+  const ref = doc(db, 'conversations', savedId);
+  try {
+    const snap = await getDoc(ref);
+    if (!snap.exists()) {
+      // Complies strictly with firestore.rules: type == 'channel' && owner == request.auth.uid
+      await setDoc(ref, {
+        type: 'channel',
+        title: 'پیام‌های ذخیره شده',
+        isPublic: false,
+        owner: me.uid,
+        admins: [me.uid],
+        members: [me.uid],
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+        lastMessage: 'یادداشت‌ها و پیام‌های ذخیره شده شما'
+      });
+    }
+  } catch (e) {
+    console.warn('Saved messages init:', e);
+  }
+}
+
+async function enterApp() {
+  $('authView').classList.add('hidden');
+  $('appView').classList.remove('hidden');
+  updateDoc(doc(db, 'users', me.uid), { online: true, lastSeen: serverTimestamp() }).catch(() => {});
+  await ensureSavedMessagesChannel();
+  startRealtimeListeners();
+}
+
+function cleanupListeners() {
+  unsubs.forEach(fn => { try { fn(); } catch {} });
+  unsubs = [];
+  if (msgsUnsub) {
+    try { msgsUnsub(); } catch {}
+    msgsUnsub = null;
+  }
+  listsStarted = false;
+  chatCache = [];
+  contactCache = [];
+  requestCache = [];
+  activeChatId = null;
+  activeChatData = null;
+}
+
+function startRealtimeListeners() {
+  if (listsStarted || !me) return;
+  listsStarted = true;
+
+  const cq = query(collection(db, 'conversations'), where('members', 'array-contains', me.uid));
+  unsubs.push(onSnapshot(cq, snap => {
+    chatCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderSidebar();
+  }, e => toast(friendlyError(e))));
+
+  const contactsQ = query(collection(db, 'contacts'), where('members', 'array-contains', me.uid));
+  unsubs.push(onSnapshot(contactsQ, snap => {
+    contactCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (currentTab === 'contacts') renderSidebar();
+  }, e => toast(friendlyError(e))));
+
+  const reqQ = query(collection(db, 'contactRequests'), where('to', '==', me.uid), where('status', '==', 'pending'));
+  unsubs.push(onSnapshot(reqQ, snap => {
+    requestCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (currentTab === 'contacts') renderSidebar();
+  }, e => toast(friendlyError(e))));
+}
+
+/* ==================== NAVIGATION & SIDEBAR ==================== */
+document.querySelectorAll('[data-tab]').forEach(btn => {
+  btn.onclick = () => {
+    const t = btn.dataset.tab;
+    currentTab = t;
+    document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('active', x.dataset.tab === t));
+
+    if (t === 'profile') {
+      showProfileView();
+    } else {
+      $('appView').classList.remove('profile-open');
+      $('profileView').classList.add('hidden');
+      if (!activeChatId) $('welcomeView').classList.remove('hidden');
+      renderSidebar();
+    }
+  };
+});
+
+$('sideSearch').addEventListener('input', renderSidebar);
+$('openSavedBtn').onclick = () => openConversation(`saved_${me.uid}`);
+$('fabBtn').onclick = openCreateModal;
+
+$('moreMenuBtn').onclick = () => {
+  openModal('منوی سریع', `
+    <div style="display:grid;gap:8px">
+      <button class="btn-soft" id="mSaved" style="text-align:right">📌 پیام‌های ذخیره شده</button>
+      <button class="btn-soft" id="mNewChat" style="text-align:right">👤 یافتن کاربر جدید</button>
+      <button class="btn-soft" id="mNewGroup" style="text-align:right">👥 ساخت گروه جدید</button>
+      <button class="btn-soft" id="mNewChan" style="text-align:right">📢 ساخت کانال جدید</button>
+      <button class="btn-soft" id="mProfile" style="text-align:right">⚙️ تنظیمات و حساب کاربری</button>
+    </div>
+  `, '<button class="btn-soft" id="closeModal">بستن</button>');
+
+  $('mSaved').onclick = () => { closeModal(); openConversation(`saved_${me.uid}`); };
+  $('mNewChat').onclick = () => { closeModal(); openSearchPeopleModal(); };
+  $('mNewGroup').onclick = () => { closeModal(); openCreateGroupModal(); };
+  $('mNewChan').onclick = () => { closeModal(); openCreateChannelModal(); };
+  $('mProfile').onclick = () => { closeModal(); showProfileView(); };
+};
+
+function isSavedChat(c) {
+  return c?.id === `saved_${me?.uid}`;
+}
+
+function getChatTitle(c) {
+  if (isSavedChat(c)) return 'پیام‌های ذخیره شده';
+  if (c.type === 'private') {
+    const otherUid = (c.members || []).find(id => id !== me.uid);
+    return c.memberNames?.[otherUid] || 'گفتگوی خصوصی';
+  }
+  return c.title || (c.type === 'group' ? 'گروه' : 'کانال');
+}
+
+function getAvatarClass(id, title) {
+  if (id === `saved_${me?.uid}`) return 'av-saved';
+  let hash = 0;
+  const str = String(title || id || 'V');
+  for (let i = 0; i < str.length; i++) hash = str.charCodeAt(i) + ((hash << 5) - hash);
+  return `av-${Math.abs(hash) % 5}`;
+}
+
+function formatTime(ts) {
+  if (!ts?.toDate) return '';
+  const d = ts.toDate();
+  const now = new Date();
+  if (d.toDateString() === now.toDateString()) {
+    return d.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+  }
+  return d.toLocaleDateString('fa-IR', { month: 'numeric', day: 'numeric' });
+}
+
+function renderSidebar() {
+  const list = $('sideList');
+  const q = $('sideSearch').value.trim().toLowerCase();
+
+  if (currentTab === 'discover') {
+    list.innerHTML = `
+      <div class="chat-item" id="discUsersBtn">
+        <div class="avatar av-0">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <div class="chat-meta">
+          <div class="chat-top-row"><span class="chat-name">جستجوی کاربران</span></div>
+          <div class="chat-bottom-row"><span class="chat-preview">یافتن افراد با نام کاربری یا ایمیل</span></div>
+        </div>
+      </div>
+      <div class="chat-item" id="discChannelsBtn">
+        <div class="avatar av-3">#</div>
+        <div class="chat-meta">
+          <div class="chat-top-row"><span class="chat-name">کانال‌های عمومی</span></div>
+          <div class="chat-bottom-row"><span class="chat-preview">مشاهده و عضویت در کانال‌های عمومی VEIL</span></div>
+        </div>
+      </div>
+    `;
+    $('discUsersBtn').onclick = openSearchPeopleModal;
+    $('discChannelsBtn').onclick = openDiscoverChannelsModal;
+    return;
+  }
+
+  if (currentTab === 'contacts') {
+    let html = '';
+    if (requestCache.length) {
+      html += `<div style="padding:8px 12px;font-size:12px;font-weight:700;color:var(--accent)">درخواست‌های دوستی (${requestCache.length})</div>`;
+      html += requestCache.map(r => `
+        <div class="chat-item">
+          <div class="avatar av-1">+</div>
+          <div class="chat-meta">
+            <span class="chat-name">درخواست جدید</span>
+            <span class="chat-preview small">${esc(r.from)}</span>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn-sm" data-accept="${esc(r.id)}">تأیید</button>
+            <button class="btn-soft" style="padding:6px 10px;font-size:12px" data-reject="${esc(r.id)}">رد</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const accepted = contactCache.filter(c => c.status === 'accepted').filter(c => {
+      const other = (c.members || []).find(id => id !== me.uid);
+      const name = c.memberNames?.[other] || 'مخاطب';
+      return name.toLowerCase().includes(q);
+    });
+
+    if (accepted.length) {
+      html += accepted.map(c => {
+        const other = (c.members || []).find(id => id !== me.uid);
+        const name = c.memberNames?.[other] || 'مخاطب';
+        const cid = [me.uid, other].sort().join('_');
+        return `
+          <div class="chat-item" data-open-contact="${esc(cid)}">
+            <div class="avatar ${getAvatarClass(other, name)}">${esc(name.slice(0, 1))}</div>
+            <div class="chat-meta">
+              <div class="chat-top-row"><span class="chat-name">${esc(name)}</span></div>
+              <div class="chat-bottom-row"><span class="chat-preview">برای شروع گفتگو ضربه بزنید</span></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    } else if (!requestCache.length) {
+      html = '<div class="empty-state">هنوز مخاطبی ندارید. از بخش کاوش کاربران را پیدا کنید.</div>';
+    }
+
+    list.innerHTML = html;
+    list.querySelectorAll('[data-accept]').forEach(b => b.onclick = () => acceptRequest(b.dataset.accept));
+    list.querySelectorAll('[data-reject]').forEach(b => b.onclick = () => rejectRequest(b.dataset.reject));
+    list.querySelectorAll('[data-open-contact]').forEach(el => el.onclick = () => openConversation(el.dataset.openContact));
+    return;
+  }
+
+  // Chats Tab
+  let items = [...chatCache];
+  if (q) {
+    items = items.filter(c => {
+      const hay = `${getChatTitle(c)} ${c.lastMessage || ''} ${c.lastSenderName || ''}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  items.sort((a, b) => {
+    if (isSavedChat(a)) return -1;
+    if (isSavedChat(b)) return 1;
+    return (b.updatedAt?.seconds || 0) - (a.updatedAt?.seconds || 0);
+  });
+
+  if (!items.length) {
+    list.innerHTML = '<div class="empty-state">گفتگویی یافت نشد.</div>';
+    return;
+  }
+
+  list.innerHTML = items.map(c => {
+    const saved = isSavedChat(c);
+    const title = getChatTitle(c);
+    const isMuted = mutedIds.has(c.id);
+    const timeStr = formatTime(c.lastMessageAt || c.updatedAt);
+    const isMineLast = c.lastSender === me.uid;
+    const previewPrefix = (c.type === 'group' && c.lastSenderName && !isMineLast)
+      ? `<b>${esc(c.lastSenderName)}:</b> `
+      : '';
+
+    const avatarInner = saved
+      ? `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`
+      : esc(title.slice(0, 1));
+
+    return `
+      <div class="chat-item ${activeChatId === c.id ? 'active' : ''}" data-cid="${esc(c.id)}">
+        <div class="avatar ${getAvatarClass(c.id, title)}">${avatarInner}</div>
+        <div class="chat-meta">
+          <div class="chat-top-row">
+            <div class="chat-name-wrap">
+              <span class="chat-name">${esc(title)}</span>
+              ${isMuted ? '<span class="muted small" title="بی‌صدا">🔇</span>' : ''}
+            </div>
+            <span class="chat-time">${esc(timeStr)}</span>
+          </div>
+          <div class="chat-bottom-row">
+            <span class="chat-preview">${previewPrefix}${esc(c.lastMessage || (c.type === 'channel' ? 'کانال' : 'بدون پیام'))}</span>
+            <div class="chat-status-right">
+              ${isMineLast ? '<span class="tick-icon">✓✓</span>' : ''}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  list.querySelectorAll('[data-cid]').forEach(el => {
+    el.onclick = () => openConversation(el.dataset.cid);
+  });
+}
+
+/* ==================== CONVERSATION & MESSAGES ==================== */
+async function openConversation(cid) {
+  try {
+    if (cid === `saved_${me.uid}`) {
+      await ensureSavedMessagesChannel();
+    }
+    const snap = await getDoc(doc(db, 'conversations', cid));
+    if (!snap.exists()) {
+      toast('گفتگو پیدا نشد.');
+      return;
+    }
+
+    activeChatId = cid;
+    activeChatData = { id: cid, ...snap.data() };
+    replyingTo = null;
+    $('replyBar').classList.add('hidden');
+
+    $('welcomeView').classList.add('hidden');
+    $('profileView').classList.add('hidden');
+    $('chatView').classList.remove('hidden');
+    $('appView').classList.remove('profile-open');
+    $('appView').classList.add('chat-open');
+
+    const saved = isSavedChat(activeChatData);
+    const title = getChatTitle(activeChatData);
+    $('chatTitle').textContent = title;
+    const av = $('chatAvatar');
+    av.className = `avatar ${getAvatarClass(cid, title)}`;
+    av.innerHTML = saved
+      ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`
+      : esc(title.slice(0, 1));
+
+    if (saved) {
+      $('chatSubtitle').textContent = 'فضای شخصی ابری شما';
+    } else if (activeChatData.type === 'private') {
+      $('chatSubtitle').textContent = 'گفتگوی خصوصی';
+    } else if (activeChatData.type === 'group') {
+      $('chatSubtitle').textContent = `${(activeChatData.members || []).length} عضو`;
+    } else {
+      $('chatSubtitle').textContent = `${(activeChatData.members || []).length} دنبال‌کننده`;
+    }
+
+    const isAdmin = activeChatData.owner === me.uid || (activeChatData.admins || []).includes(me.uid);
+    const isReadOnlyChannel = activeChatData.type === 'channel' && !isAdmin;
+    $('composerForm').classList.toggle('hidden', isReadOnlyChannel);
+    $('readOnlyBanner').classList.toggle('hidden', !isReadOnlyChannel);
+
+    if (msgsUnsub) {
+      try { msgsUnsub(); } catch {}
+    }
+
+    const mq = query(
+      collection(db, 'conversations', cid, 'messages'),
+      orderBy('createdAt', 'asc'),
+      limit(200)
+    );
+
+    msgsUnsub = onSnapshot(mq, mSnap => {
+      const box = $('messagesBox');
+      if (mSnap.empty) {
+        box.innerHTML = '<div class="empty-state" style="background:var(--bg);border-radius:16px;margin:auto;padding:18px 24px">هنوز پیامی ارسال نشده است.</div>';
+        return;
+      }
+
+      const msgMap = {};
+      mSnap.docs.forEach(d => { msgMap[d.id] = d.data(); });
+
+      box.innerHTML = mSnap.docs.map(d => {
+        const m = d.data();
+        const mine = m.sender === me.uid;
+        const showSender = activeChatData.type === 'group' && !mine && m.senderName;
+        const replyData = m.replyTo ? msgMap[m.replyTo] : null;
+        const timeText = m.createdAt?.toDate
+          ? m.createdAt.toDate().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' })
+          : '...';
+
+        return `
+          <div class="msg-bubble ${mine ? 'mine' : ''}" data-mid="${esc(d.id)}">
+            ${showSender ? `<span class="msg-sender">${esc(m.senderName)}</span>` : ''}
+            ${replyData ? `<div class="msg-reply-quote">${esc((replyData.text || '').slice(0, 70))}</div>` : ''}
+            <div>${esc(m.text)}</div>
+            <div class="msg-footer">
+              ${m.edited ? '<span>ویرایش‌شده</span>' : ''}
+              <span>${esc(timeText)}</span>
+              ${mine ? '<span>✓✓</span>' : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      box.scrollTop = box.scrollHeight;
+      box.querySelectorAll('[data-mid]').forEach(el => {
+        el.onclick = () => openMessageOptions(el.dataset.mid, msgMap[el.dataset.mid]);
+      });
+    }, e => toast(friendlyError(e)));
+
+    renderSidebar();
+  } catch (e) {
+    toast(friendlyError(e));
+  }
+}
+
+$('backBtn').onclick = () => {
+  activeChatId = null;
+  activeChatData = null;
+  if (msgsUnsub) { try { msgsUnsub(); } catch {} msgsUnsub = null; }
+  $('appView').classList.remove('chat-open');
+  $('chatView').classList.add('hidden');
+  $('welcomeView').classList.remove('hidden');
+  renderSidebar();
+};
+
+$('composerForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const input = $('messageInput');
+  const text = input.value.trim();
+  if (!text || !activeChatId || !activeChatData) return;
+
+  if (text.length > 5000) {
+    toast('حداکثر طول پیام ۵۰۰۰ کاراکتر است.');
+    return;
+  }
+
+  const isAdmin = activeChatData.owner === me.uid || (activeChatData.admins || []).includes(me.uid);
+  if (activeChatData.type === 'channel' && !isAdmin) {
+    toast('شما اجازه ارسال پیام در این کانال را ندارید.');
+    return;
+  }
+
+  input.value = '';
+  const replyId = replyingTo;
+  replyingTo = null;
+  $('replyBar').classList.add('hidden');
+
+  try {
+    const msgRef = doc(collection(db, 'conversations', activeChatId, 'messages'));
+    const batch = writeBatch(db);
+    const payload = {
+      text,
+      sender: me.uid,
+      senderName: profile.displayName || me.displayName || 'کاربر',
+      createdAt: serverTimestamp(),
+      edited: false
+    };
+    if (replyId) payload.replyTo = replyId;
+
+    batch.set(msgRef, payload);
+    batch.update(doc(db, 'conversations', activeChatId), {
+      lastMessage: text.slice(0, 120),
+      lastSender: me.uid,
+      lastSenderName: profile.displayName || me.displayName || '',
+      lastMessageAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+    await batch.commit();
+  } catch (e) {
+    input.value = text;
+    toast(friendlyError(e));
+  }
+});
+
+$('messageInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    $('composerForm').requestSubmit();
+  }
+});
+
+$('cancelReplyBtn').onclick = () => {
+  replyingTo = null;
+  $('replyBar').classList.add('hidden');
+};
+
+function openMessageOptions(mid, m) {
+  if (!m) return;
+  const isMine = m.sender === me.uid;
+  openModal('گزینه‌های پیام', `
+    <div style="display:grid;gap:8px">
+      <button class="btn-soft" id="optReply" style="text-align:right">↩️ پاسخ به پیام</button>
+      <button class="btn-soft" id="optCopy" style="text-align:right">📋 کپی متن</button>
+      ${isMine ? '<button class="btn-soft" id="optEdit" style="text-align:right">✏️ ویرایش پیام</button>' : ''}
+      ${isMine ? '<button class="btn-danger-soft" id="optDel" style="text-align:right">🗑 حذف پیام</button>' : ''}
+    </div>
+  `, '<button class="btn-soft" id="closeModal">بستن</button>');
+
+  $('optReply').onclick = () => {
+    closeModal();
+    replyingTo = mid;
+    $('replyText').textContent = `در پاسخ به: ${(m.text || '').slice(0, 45)}`;
+    $('replyBar').classList.remove('hidden');
+    $('messageInput').focus();
+  };
+
+  $('optCopy').onclick = () => {
+    navigator.clipboard?.writeText(m.text || '');
+    closeModal();
+    toast('متن پیام کپی شد.');
+  };
+
+  $('optEdit')?.addEventListener('click', () => {
+    closeModal();
+    openModal('ویرایش پیام', `
+      <textarea id="editMsgField" class="std-field" rows="3" maxlength="5000">${esc(m.text)}</textarea>
+    `, '<button class="btn-soft" id="closeModal">انصراف</button><button class="btn-sm" id="saveEditMsg">ذخیره</button>');
+
+    $('saveEditMsg').onclick = async () => {
+      const next = $('editMsgField').value.trim();
+      if (!next) return;
+      try {
+        await updateDoc(doc(db, 'conversations', activeChatId, 'messages', mid), {
+          text: next,
+          edited: true,
+          editedAt: serverTimestamp()
+        });
+        closeModal();
+      } catch (e) {
+        toast(friendlyError(e));
+      }
+    };
+  });
+
+  $('optDel')?.addEventListener('click', async () => {
+    closeModal();
+    try {
+      await deleteDoc(doc(db, 'conversations', activeChatId, 'messages', mid));
+      toast('پیام حذف شد.');
+    } catch (e) {
+      toast(friendlyError(e));
+    }
+  });
+}
+
+/* ==================== CHAT ACTIONS & CREATION ==================== */
+$('chatMenuBtn').onclick = () => {
+  if (!activeChatData) return;
+  const muted = mutedIds.has(activeChatId);
+  const saved = isSavedChat(activeChatData);
+  const isAdmin = activeChatData.owner === me.uid || (activeChatData.admins || []).includes(me.uid);
+
+  openModal('تنظیمات گفتگو', `
+    <div style="display:grid;gap:8px">
+      <button class="btn-soft" id="toggleMuteBtn" style="text-align:right">${muted ? '🔔 فعال‌سازی اعلان' : '🔇 بی‌صدا کردن گفتگو'}</button>
+      ${(!saved && (activeChatData.type === 'group' || activeChatData.type === 'channel') && isAdmin)
+        ? '<button class="btn-soft" id="addMemberOpenBtn" style="text-align:right">➕ افزودن عضو با نام کاربری</button>'
+        : ''}
+      ${(!saved && activeChatData.owner !== me.uid)
+        ? '<button class="btn-danger-soft" id="leaveChatBtn" style="text-align:right">🚪 خروج از گفتگو</button>'
+        : ''}
+    </div>
+  `, '<button class="btn-soft" id="closeModal">بستن</button>');
+
+  $('toggleMuteBtn').onclick = () => {
+    if (mutedIds.has(activeChatId)) mutedIds.delete(activeChatId);
+    else mutedIds.add(activeChatId);
+    localStorage.setItem('veil_muted', JSON.stringify([...mutedIds]));
+    closeModal();
+    renderSidebar();
+    toast(mutedIds.has(activeChatId) ? 'گفتگو بی‌صدا شد.' : 'اعلان گفتگو فعال شد.');
+  };
+
+  $('addMemberOpenBtn')?.addEventListener('click', () => {
+    closeModal();
+    openModal('افزودن عضو جدید', `
+      <label class="form-label">نام کاربری (بدون @)</label>
+      <input id="newMemberInput" class="std-field" placeholder="ali_2026">
+    `, '<button class="btn-soft" id="closeModal">انصراف</button><button class="btn-sm" id="confirmAddMember">افزودن</button>');
+
+    $('confirmAddMember').onclick = async () => {
+      const uname = $('newMemberInput').value.trim().replace(/^@/, '').toLowerCase();
+      if (!uname) return;
+      try {
+        const uSnap = await getDoc(doc(db, 'usernames', uname));
+        if (!uSnap.exists()) return toast('کاربری با این نام پیدا نشد.');
+        const uid = uSnap.data().uid;
+        const nextMembers = [...new Set([...(activeChatData.members || []), uid])];
+        await updateDoc(doc(db, 'conversations', activeChatId), {
+          members: nextMembers,
+          updatedAt: serverTimestamp()
+        });
+        activeChatData.members = nextMembers;
+        closeModal();
+        toast('عضو جدید اضافه شد.');
+      } catch (e) {
+        toast(friendlyError(e));
+      }
+    };
+  });
+
+  $('leaveChatBtn')?.addEventListener('click', async () => {
+    try {
+      await updateDoc(doc(db, 'conversations', activeChatId), {
+        members: (activeChatData.members || []).filter(x => x !== me.uid)
+      });
+      closeModal();
+      $('backBtn').click();
+      toast('از گفتگو خارج شدید.');
+    } catch (e) {
+      toast(friendlyError(e));
+    }
+  });
+};
+
+function openCreateModal() {
+  openModal('گفتگوی جدید', `
+    <div style="display:grid;gap:10px">
+      <button class="btn-soft" id="cPrivate" style="text-align:right">👤 گفتگوی خصوصی جدید</button>
+      <button class="btn-soft" id="cGroup" style="text-align:right">👥 ساخت گروه جدید</button>
+      <button class="btn-soft" id="cChannel" style="text-align:right">📢 ساخت کانال جدید</button>
+    </div>
+  `, '<button class="btn-soft" id="closeModal">انصراف</button>');
+
+  $('cPrivate').onclick = () => { closeModal(); openSearchPeopleModal(); };
+  $('cGroup').onclick = () => { closeModal(); openCreateGroupModal(); };
+  $('cChannel').onclick = () => { closeModal(); openCreateChannelModal(); };
+}
+
+function openSearchPeopleModal() {
+  openModal('یافتن کاربر', `
+    <label class="form-label">نام کاربری یا ایمیل</label>
+    <div style="display:flex;gap:8px">
+      <input id="searchUserField" class="std-field" placeholder="مثلاً ali_2026">
+      <button class="btn-sm" id="runUserSearch">جستجو</button>
+    </div>
+    <div id="userSearchResults" style="margin-top:12px"></div>
+  `, '<button class="btn-soft" id="closeModal">بستن</button>');
+
+  $('runUserSearch').onclick = async () => {
+    const raw = $('searchUserField').value.trim().replace(/^@/, '').toLowerCase();
+    if (!raw) return;
+    const resBox = $('userSearchResults');
+    resBox.innerHTML = '<div class="muted small">در حال جستجو...</div>';
+
+    try {
+      let userDocs = [];
+      if (raw.includes('@')) {
+        const q = query(collection(db, 'users'), where('email', '==', raw), limit(5));
+        userDocs = (await getDocs(q)).docs;
+      } else {
+        const unSnap = await getDoc(doc(db, 'usernames', raw));
+        if (unSnap.exists()) {
+          const uDoc = await getDoc(doc(db, 'users', unSnap.data().uid));
+          if (uDoc.exists()) userDocs = [uDoc];
+        }
+      }
+
+      if (!userDocs.length) {
+        resBox.innerHTML = '<div class="muted small">کاربری پیدا نشد.</div>';
+        return;
+      }
+
+      resBox.innerHTML = userDocs.map(d => {
+        const u = d.data();
+        return `
+          <div class="chat-item" style="cursor:default">
+            <div class="avatar ${getAvatarClass(u.uid, u.displayName)}">${esc((u.displayName || 'U').slice(0, 1))}</div>
+            <div class="chat-meta">
+              <span class="chat-name">${esc(u.displayName)}</span>
+              <span class="chat-preview">@${esc(u.username || '')}</span>
+            </div>
+            <button class="btn-sm" data-req-uid="${esc(u.uid)}">درخواست</button>
+          </div>
+        `;
+      }).join('');
+
+      resBox.querySelectorAll('[data-req-uid]').forEach(btn => {
+        btn.onclick = () => sendFriendRequest(btn.dataset.reqUid);
+      });
+    } catch (e) {
+      resBox.innerHTML = `<div class="small" style="color:var(--danger)">${esc(friendlyError(e))}</div>`;
+    }
+  };
+}
+
+async function sendFriendRequest(targetUid) {
+  if (targetUid === me.uid) return toast('نمی‌توانید به خودتان درخواست بدهید.');
+  try {
+    const rid = [me.uid, targetUid].sort().join('_');
+    await setDoc(doc(db, 'contactRequests', rid), {
+      from: me.uid,
+      to: targetUid,
+      status: 'pending',
+      createdAt: serverTimestamp()
+    });
+    closeModal();
+    toast('درخواست گفتگو ارسال شد.');
+  } catch (e) {
+    toast(friendlyError(e));
+  }
+}
+
+async function acceptRequest(rid) {
+  try {
+    const rSnap = await getDoc(doc(db, 'contactRequests', rid));
+    if (!rSnap.exists()) return;
+    const r = rSnap.data();
+    const ids = [r.from, r.to].sort();
+    const [u1, u2] = await Promise.all([getDoc(doc(db, 'users', ids[0])), getDoc(doc(db, 'users', ids[1]))]);
+    const names = {
+      [ids[0]]: u1.data()?.displayName || 'کاربر',
+      [ids[1]]: u2.data()?.displayName || 'کاربر'
+    };
+
+    const batch = writeBatch(db);
+    batch.update(doc(db, 'contactRequests', rid), { status: 'accepted', updatedAt: serverTimestamp() });
+    batch.set(doc(db, 'contacts', ids.join('_')), {
+      members: ids,
+      status: 'accepted',
+      memberNames: names,
+      createdAt: serverTimestamp()
+    });
+    batch.set(doc(db, 'conversations', ids.join('_')), {
+      type: 'private',
+      members: ids,
+      memberNames: names,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+      lastMessage: 'گفتگو آغاز شد'
+    }, { merge: true });
+    await batch.commit();
+    toast('مخاطب اضافه شد.');
+  } catch (e) {
+    toast(friendlyError(e));
+  }
+}
+
+async function rejectRequest(rid) {
+  try {
+    await updateDoc(doc(db, 'contactRequests', rid), { status: 'rejected', updatedAt: serverTimestamp() });
+    toast('درخواست رد شد.');
+  } catch (e) {
+    toast(friendlyError(e));
+  }
+}
+
+function openCreateGroupModal() {
+  openModal('ساخت گروه جدید', `
+    <label class="form-label">نام گروه</label>
+    <input id="grpTitle" class="std-field" maxlength="60" placeholder="مثلاً گروه دوستان">
+    <label class="form-label">نام کاربری اعضا (با کاما جدا کنید)</label>
+    <input id="grpMembers" class="std-field" placeholder="user1, user2">
+  `, '<button class="btn-soft" id="closeModal">انصراف</button><button class="btn-sm" id="createGrpBtn">ساخت گروه</button>');
+
+  $('createGrpBtn').onclick = async () => {
+    const title = $('grpTitle').value.trim();
+    if (!title) return toast('نام گروه را وارد کنید.');
+    try {
+      const rawNames = $('grpMembers').value.split(',').map(x => x.trim().replace(/^@/, '').toLowerCase()).filter(Boolean);
+      const memberIds = [me.uid];
+      for (const n of rawNames) {
+        const s = await getDoc(doc(db, 'usernames', n));
+        if (!s.exists()) return toast(`کاربر @${n} پیدا نشد.`);
+        memberIds.push(s.data().uid);
+      }
+      const uniqueMembers = [...new Set(memberIds)];
+      const ref = doc(collection(db, 'conversations'));
+      await setDoc(ref, {
+        type: 'group',
+        title,
+        owner: me.uid,
+        admins: [me.uid],
+        members: uniqueMembers,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+        lastMessage: 'گروه ساخته شد'
+      });
+      closeModal();
+      openConversation(ref.id);
+    } catch (e) {
+      toast(friendlyError(e));
+    }
+  };
+}
+
+function openCreateChannelModal() {
+  openModal('ساخت کانال جدید', `
+    <label class="form-label">نام کانال</label>
+    <input id="chTitle" class="std-field" maxlength="60" placeholder="مثلاً کانال خبری">
+    <label class="form-label" style="display:flex;align-items:center;gap:8px;cursor:pointer">
+      <input id="chPublic" type="checkbox" checked> کانال عمومی باشد (قابل مشاهده در کاوش)
+    </label>
+  `, '<button class="btn-soft" id="closeModal">انصراف</button><button class="btn-sm" id="createChBtn">ساخت کانال</button>');
+
+  $('createChBtn').onclick = async () => {
+    const title = $('chTitle').value.trim();
+    const isPublic = $('chPublic').checked;
+    if (!title) return toast('نام کانال را وارد کنید.');
+    try {
+      const ref = doc(collection(db, 'conversations'));
+      await setDoc(ref, {
+        type: 'channel',
+        title,
+        isPublic,
+        owner: me.uid,
+        admins: [me.uid],
+        members: [me.uid],
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+        lastMessage: 'کانال ایجاد شد'
+      });
+      closeModal();
+      openConversation(ref.id);
+    } catch (e) {
+      toast(friendlyError(e));
+    }
+  };
+}
+
+async function openDiscoverChannelsModal() {
+  openModal('کانال‌های عمومی', '<div id="pubChList" class="muted small">در حال بارگذاری...</div>', '<button class="btn-soft" id="closeModal">بستن</button>');
+  try {
+    const q = query(collection(db, 'conversations'), where('type', '==', 'channel'), where('isPublic', '==', true), limit(30));
+    const snap = await getDocs(q);
+    if (snap.empty) {
+      $('pubChList').textContent = 'هنوز کانال عمومی‌ای ساخته نشده است.';
+      return;
+    }
+    $('pubChList').innerHTML = snap.docs.map(d => {
+      const c = d.data();
+      const joined = (c.members || []).includes(me.uid);
+      return `
+        <div class="chat-item" style="cursor:default">
+          <div class="avatar ${getAvatarClass(d.id, c.title)}">${esc((c.title || '#').slice(0, 1))}</div>
+          <div class="chat-meta">
+            <span class="chat-name">${esc(c.title)}</span>
+            <span class="chat-preview">${(c.members || []).length} عضو</span>
+          </div>
+          <button class="btn-sm" data-join-ch="${esc(d.id)}">${joined ? 'مشاهده' : 'عضویت'}</button>
+        </div>
+      `;
+    }).join('');
+
+    $('pubChList').querySelectorAll('[data-join-ch]').forEach(btn => {
+      btn.onclick = async () => {
+        const cid = btn.dataset.joinCh;
+        const s = await getDoc(doc(db, 'conversations', cid));
+        const c = s.data();
+        if (!c.members?.includes(me.uid)) {
+          await updateDoc(doc(db, 'conversations', cid), {
+            members: [...c.members, me.uid],
+            updatedAt: serverTimestamp()
+          });
+        }
+        closeModal();
+        openConversation(cid);
+      };
+    });
+  } catch (e) {
+    $('pubChList').textContent = friendlyError(e);
+  }
+}
+
+/* ==================== PROFILE VIEW ==================== */
+function showProfileView() {
+  if (!profile) return;
+  $('welcomeView').classList.add('hidden');
+  $('chatView').classList.add('hidden');
+  $('profileView').classList.remove('hidden');
+  $('appView').classList.remove('chat-open');
+  $('appView').classList.add('profile-open');
+
+  $('profileView').innerHTML = `
+    <div class="profile-card">
+      <div class="profile-hero">
+        <div class="avatar ${getAvatarClass(me.uid, profile.displayName)}" style="width:76px;height:76px;font-size:28px;margin-bottom:12px">
+          ${esc((profile.displayName || 'V').slice(0, 1))}
+        </div>
+        <h2 style="margin:0 0 4px">${esc(profile.displayName || '')}</h2>
+        <div class="muted small" dir="ltr">@${esc(profile.username || '')}</div>
+        <div class="muted small" style="margin-top:2px">${esc(profile.email || '')}</div>
+      </div>
+
+      <label class="form-label">نام نمایشی</label>
+      <input id="profNameInput" class="std-field" maxlength="40" value="${esc(profile.displayName || '')}">
+
+      <label class="form-label">بیوگرافی</label>
+      <textarea id="profBioInput" class="std-field" rows="3" maxlength="160" placeholder="درباره خودتان بنویسید...">${esc(profile.bio || '')}</textarea>
+
+      <div style="display:grid;gap:10px;margin-top:20px">
+        <button id="saveProfBtn" class="btn-primary">ذخیره تغییرات پروفایل</button>
+        <button id="logoutBtn" class="btn-danger-soft" style="width:100%;height:46px;border-radius:14px">خروج از حساب کاربری</button>
+      </div>
+    </div>
+  `;
+
+  $('saveProfBtn').onclick = async () => {
+    const displayName = $('profNameInput').value.trim();
+    const bio = $('profBioInput').value.trim();
+    if (!displayName) return toast('نام نمایشی نمی‌تواند خالی باشد.');
+    try {
+      await updateDoc(doc(db, 'users', me.uid), { displayName, bio });
+      await updateProfile(me, { displayName });
+      profile = { ...profile, displayName, bio };
+      toast('تغییرات پروفایل ذخیره شد.');
+      showProfileView();
+    } catch (e) {
+      toast(friendlyError(e));
+    }
+  };
+
+  $('logoutBtn').onclick = async () => {
+    try {
+      await updateDoc(doc(db, 'users', me.uid), { online: false, lastSeen: serverTimestamp() }).catch(() => {});
+      cleanupListeners();
+      await signOut(auth);
+    } catch (e) {
+      toast(friendlyError(e));
+    }
+  };
+}
+
+/* ==================== MODAL HELPERS ==================== */
+function openModal(title, bodyHtml, actionsHtml = '') {
+  $('modalContent').innerHTML = `
+    <h3>${esc(title)}</h3>
+    <div>${bodyHtml}</div>
+    <div class="modal-actions">${actionsHtml}</div>
+  `;
+  $('modalBg').classList.remove('hidden');
+  $('closeModal')?.addEventListener('click', closeModal);
+}
+
+function closeModal() {
+  $('modalBg').classList.add('hidden');
+}
+
+$('modalBg').addEventListener('click', e => {
+  if (e.target === $('modalBg')) closeModal();
+});
+</script>
+</body>
+</html>
