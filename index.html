@@ -1183,7 +1183,6 @@ $('username').addEventListener('input', () => {
         st.className = 'username-status ok';
       }
     } catch {
-      // If unauthenticated read is restricted by rules, validate cleanly on submit
       st.textContent = 'فرمت نام کاربری معتبر است ✓';
       st.className = 'username-status ok';
     }
@@ -1381,6 +1380,7 @@ onAuthStateChanged(auth, async u => {
 });
 
 async function ensureSavedMessagesChannel() {
+  if (!me?.uid) return;
   const savedId = `saved_${me.uid}`;
   const ref = doc(db, 'conversations', savedId);
   try {
@@ -1398,6 +1398,21 @@ async function ensureSavedMessagesChannel() {
         updatedAt: serverTimestamp(),
         lastMessage: 'یادداشت‌ها و پیام‌های ذخیره شده شما'
       });
+    } else {
+      const data = snap.data() || {};
+      const members = Array.isArray(data.members) ? [...new Set([...data.members, me.uid])] : [me.uid];
+      const admins = Array.isArray(data.admins) ? [...new Set([...data.admins, me.uid])] : [me.uid];
+      if (data.owner !== me.uid || !Array.isArray(data.members) || !data.members.includes(me.uid)) {
+        await setDoc(ref, {
+          type: 'channel',
+          title: data.title || 'پیام‌های ذخیره شده',
+          isPublic: false,
+          owner: me.uid,
+          admins,
+          members,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      }
     }
   } catch (e) {
     console.warn('Saved messages init:', e);
